@@ -1,0 +1,7 @@
+Два запуски в пам'яті дали однаковий результат.
+Підтверджено CRUD, фільтрацію, сортування, COUNT/SUM/AVG, GROUP BY та INNER JOIN.
+COMMIT: 5/15 -> 6/16. ROLLBACK: 6/16 -> 6/16. Без транзакції: 5/15 -> 6/15.
+У файлі downloads.db: 6 облікових записів, 16 запитів, 2115 МБ.
+PRAGMA integrity_check: ok. PRAGMA foreign_key_check: порушень немає.
+Polaris і welcome.pdf збережено. Записів Preview, Rollback і Separate немає.
+Повторний запуск з іменем наявної БД відхилено, вміст файла збережено.

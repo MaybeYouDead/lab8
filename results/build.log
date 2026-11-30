@@ -1,0 +1,4 @@
+[1/4] Building CXX object CMakeFiles/DownloadsORM.dir/src/Repository.cpp.obj
+[2/4] Building CXX object CMakeFiles/DownloadsORM.dir/src/DownloadData.cpp.obj
+[3/4] Building CXX object CMakeFiles/DownloadsORM.dir/src/Demo.cpp.obj
+[4/4] Linking CXX executable DownloadsORM.exe

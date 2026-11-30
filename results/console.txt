@@ -1,0 +1,56 @@
+Система керування завантаженням файлів
+
+1. SQLite C API та ORM
+SQLite C API: id=1, Probe, probe@example.test, plus
+sqlite_orm: id=1, Probe, probe@example.test, plus
+Дані збігаються.
+
+2. Схема та початкові дані
+Початковий стан: 5 облікових записів, 15 запитів
+accounts.id 1:N download_requests.account_id
+
+3. CRUD через Repository
+Додано та знайдено: id=6, Preview, preview@example.test, free
+Усі облікові записи після додавання: 6
+Оновлено: id=6, Preview, preview@example.test, plus
+Після видалення: запис відсутній, у списку 5
+Повторне оновлення та видалення: false.
+
+4. Запити ORM
+Фільтр queued: 5 записів
+  guide.pdf
+  dataset.csv
+  song.wav
+  catalog.pdf
+  manual.pdf
+Три найбільші файли:
+  archive.tar: 560 МБ
+  backup.zip: 410 МБ
+  map.geojson: 320 МБ
+COUNT: 15, SUM: 2107 МБ, AVG: 140.47 МБ
+GROUP BY account_id:
+  1: 4
+  2: 3
+  3: 3
+  4: 3
+  5: 2
+INNER JOIN, перші 5 рядків:
+  Orion | map.geojson | done
+  Orion | guide.pdf | queued
+  Orion | audio.flac | done
+  Orion | notes.txt | failed
+  Vega | dataset.csv | queued
+
+5. Транзакції
+COMMIT до: 5 облікових записів, 15 запитів
+COMMIT після: 6 облікових записів, 16 запитів
+Збережено Polaris і welcome.pdf.
+ROLLBACK до: 6 облікових записів, 16 запитів
+Перше додавання виконано, id=8
+SQLite відхилила друге додавання: FOREIGN KEY constraint failed.
+ROLLBACK після: 6 облікових записів, 16 запитів
+Перший запис після відкату відсутній.
+Без транзакції до: 5 облікових записів, 15 запитів
+SQLite відхилила друге додавання: FOREIGN KEY constraint failed.
+Без транзакції після: 6 облікових записів, 15 запитів
+Без транзакції перший запис збережено.

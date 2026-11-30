@@ -1,0 +1,37 @@
+Preset CMake variables:
+
+  CMAKE_BUILD_TYPE="Release"
+  CMAKE_CXX_COMPILER="g++"
+  CMAKE_TOOLCHAIN_FILE="<workspace>\work\lab5\deps\v2512/scripts/buildsystems/vcpkg.cmake"
+  VCPKG_APPLOCAL_DEPS="OFF"
+  VCPKG_HOST_TRIPLET="x64-mingw-static"
+  VCPKG_TARGET_TRIPLET="x64-mingw-static"
+
+-- Running vcpkg install
+Detecting compiler hash for triplet x64-mingw-static...
+All requested packages are currently installed.
+Total install time: 300 ns
+sqlite3 provides pkgconfig bindings.
+sqlite3 provides CMake targets:
+
+    find_package(unofficial-sqlite3 CONFIG REQUIRED)
+    target_link_libraries(main PRIVATE unofficial::sqlite3::sqlite3)
+
+sqlite-orm provides CMake targets:
+
+    # this is heuristically generated, and may not be correct
+    find_package(SqliteOrm CONFIG REQUIRED)
+    target_link_libraries(main PRIVATE sqlite_orm::sqlite_orm)
+
+-- Running vcpkg install - done
+-- The CXX compiler identification is GNU 16.1.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: C:/msys64/ucrt64/bin/g++.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Failed to find all ICU components (missing: ICU_INCLUDE_DIR ICU_LIBRARY uc i18n) 
+-- Failed to find all ICU components (missing: ICU_INCLUDE_DIR ICU_LIBRARY uc i18n) 
+-- Configuring done (16.5s)
+-- Generating done (0.0s)
+-- Build files have been written to: <workspace>/work/lab8/project/out/build/mingw
